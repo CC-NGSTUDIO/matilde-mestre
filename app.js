@@ -224,7 +224,8 @@
   if (!reduzir && comMouse) {
     // Cada efeito atualiza no máximo uma vez por quadro de tela (o mouse dispara bem mais)
     // Luz que segue o cursor dentro dos blocos de vidro
-    document.querySelectorAll(".painel").forEach((p) => p.addEventListener("pointermove", porQuadro((ev) => {
+    // (fora da lista de serviços: lá a caixa é grande e a faixa roxa já reage ao mouse)
+    document.querySelectorAll(".painel:not(.acordeao)").forEach((p) => p.addEventListener("pointermove", porQuadro((ev) => {
       const r = p.getBoundingClientRect();
       p.style.setProperty("--mx", `${ev.clientX - r.left}px`);
       p.style.setProperty("--my", `${ev.clientY - r.top}px`);

@@ -41,14 +41,12 @@ body {
 }
 /* Grão de filme: tira o aspecto "liso de IA".
    Otimizado: textura pronta (grao.webp) em vez de filtro SVG calculado ao vivo
-   numa camada 4x maior que a tela; no celular fica parado. */
+   numa camada 4x maior que a tela. Parado: animado, forçava a tela inteira
+   (com os vidros) a ser redesenhada 4x por segundo mesmo sem ninguém mexer. */
 body::after {
-  content: ""; position: fixed; inset: -6%; z-index: 90; pointer-events: none; opacity: .035;
+  content: ""; position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .035;
   background: url("assets/grao.webp") repeat;
-  animation: grao 1s steps(4) infinite;
 }
-@keyframes grao { 25% { transform: translate(-3%, 2%); } 50% { transform: translate(2%, -3%); } 75% { transform: translate(-2%, -1%); } }
-@media (max-width: 860px), (hover: none) { body::after { inset: 0; animation: none; } }
 
 img { max-width: 100%; display: block; }
 a { color: inherit; }
@@ -371,7 +369,10 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
 .whats.visivel { transform: scale(1); }
 .whats:hover { transform: scale(1.07); }
 .whats svg { width: 30px; height: 30px; }
-.whats::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #25d366; animation: pulso 2.6s ease-out infinite; }
+/* Pulsa 3 vezes quando o botão aparece (não infinito: animação sem fim obriga a tela a
+   ser redesenhada o tempo todo, com o vidro junto — medido: GPU parada de ~3% para ~25%) */
+.whats::after { content: ""; position: absolute; inset: 0; border-radius: 50%; border: 2px solid #25d366; opacity: 0; }
+.whats.visivel::after { animation: pulso 2.6s ease-out .6s 3; }
 @keyframes pulso { from { transform: scale(1); opacity: .7; } to { transform: scale(1.6); opacity: 0; } }
 
 /* ── Rodapé ────────────────────────────────────────────────────────────── */
@@ -498,10 +499,15 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
    (barra do topo, blocos sobre o vídeo e sobre as artes). Botões, campos,
    WhatsApp e rodapé já são quase opacos: o desfoque não aparecia, só custava.
    O visual de vidro (reflexos, aro de luz, sombras) continua em todos.     */
-.botao, .whats, .campo input, .campo textarea, .rodape-painel, .trabalhos .painel {
+.botao, .whats, .campo input, .campo textarea, .painel:not(.painel--vidro) {
   backdrop-filter: none; -webkit-backdrop-filter: none;
 }
-.trabalhos .painel { background-color: rgb(245 246 247 / .35); }
+.painel:not(.painel--vidro):not(.rodape-painel) { background-color: rgb(245 246 247 / .3); }
+/* Serviços e Contato: a arte atrás das caixas já vem desfocada no arquivo
+   (servicos-desfoque.webp / contato-desfoque.webp). O desfoque ao vivo era
+   refeito a cada quadro enquanto a faixa roxa corria ou o grupo abria. */
+.acordeao::after { display: none; } /* luz do mouse: repintava a caixa inteira; a faixa já dá o retorno */
+.itens li { contain: paint; } /* a faixa que corre só repinta o próprio item */
 /* Celular: GPU mais fraca. Desfoque só na barra do topo, nos blocos do vídeo e na faixa de marcas */
 @media (max-width: 860px) {
   .painel:not(.painel--vidro), .peca-ver { backdrop-filter: none; -webkit-backdrop-filter: none; }
