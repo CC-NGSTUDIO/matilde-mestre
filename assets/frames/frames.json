@@ -1,1 +1,1 @@
-{ "total": 160, "largura": 1920, "altura": 1080, "desktop": "assets/frames/desktop/f_{n}.webp", "mobile": "assets/frames/mobile/f_{n}.webp" }
+{ "desktop": { "total": 120, "largura": 1600, "altura": 900, "padrao": "assets/frames/desktop/f_{n}.webp" }, "mobile": { "total": 80, "largura": 720, "altura": 960, "padrao": "assets/frames/mobile/f_{n}.webp" } }

@@ -15,8 +15,8 @@ window.SITE = {
   },
 
   frames: {
-    total: 160, // ajustado após fatiar o vídeo
-    desktop: "assets/frames/desktop/f_{n}.webp",
-    mobile: "assets/frames/mobile/f_{n}.webp",
+    // Otimizado em 30/11/2026: PC 120 quadros 1600x900; celular 80 quadros 720x960 (recorte em pé)
+    desktop: { total: 120, padrao: "assets/frames/desktop/f_{n}.webp" },
+    mobile: { total: 80, padrao: "assets/frames/mobile/f_{n}.webp" },
   },
 };
