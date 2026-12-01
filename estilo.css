@@ -111,6 +111,11 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
 .momento--direita { left: auto; right: var(--gutter); }
 .momento--centro { left: 50%; right: auto; transform: translate(-50%, 24px); text-align: center; width: min(640px, calc(100% - 2 * var(--gutter))); }
 .momento--centro.ativo { transform: translate(-50%, 0); }
+/* PC: no fim da abertura a arte fica à esquerda, então o último texto vai para a direita */
+@media (min-width: 861px) {
+  .momento--fim { left: auto; right: var(--gutter); width: min(480px, 34vw); transform: translateY(24px); }
+  .momento--fim.ativo { transform: none; }
+}
 .titulo-abertura { margin-bottom: .3em; }
 .apoio { font-size: clamp(16px, 1.3vw, 20px); margin: 0; }
 .destaque { font-family: var(--fonte-titulo); font-size: clamp(24px, 2.8vw, 42px); line-height: 1.2; color: var(--texto); margin: 0 0 .6em; }
