@@ -534,22 +534,23 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
 /* ── Reforço do vidro líquido no topo e no WhatsApp (30/11/2026) ───────────
    Tudo estático (degradês, aro e sombras internas): nenhuma animação e nenhum
    desfoque novo. Só brilho/saturação a mais no desfoque que o topo já tinha. */
+/* Vidro transparente: pouco branco e desfoque curto, o fundo aparece através */
 .topo {
-  --vidro-desfoque: blur(16px) saturate(1.8) brightness(1.05);
+  --vidro-desfoque: blur(5px) saturate(1.7) brightness(1.06);
   background:
-    radial-gradient(90% 140% at 12% -30%, rgb(255 255 255 / .75), transparent 52%),
-    linear-gradient(180deg, rgb(255 255 255 / .66) 0%, rgb(255 255 255 / .2) 46%, rgb(255 255 255 / .04) 54%, rgb(255 255 255 / .34) 100%),
-    linear-gradient(160deg, rgb(255 255 255 / .34), rgb(245 246 247 / .14) 60%, rgb(232 222 255 / .4));
+    radial-gradient(70% 140% at 10% -40%, rgb(255 255 255 / .38), transparent 55%),
+    linear-gradient(180deg, rgb(255 255 255 / .26) 0%, rgb(255 255 255 / .06) 45%, rgb(255 255 255 / 0) 55%, rgb(255 255 255 / .12) 100%),
+    linear-gradient(160deg, rgb(255 255 255 / .06), rgb(232 222 255 / .1));
   border-color: rgb(255 255 255 / .8);
   box-shadow:
     inset 0 2px 0 #fff, inset 0 -1.5px 0 rgb(85 19 216 / .14), inset 0 0 0 1px rgb(255 255 255 / .35),
-    inset 0 -12px 20px rgb(255 255 255 / .26), inset 0 0 26px rgb(255 255 255 / .22),
+    inset 0 -6px 12px rgb(255 255 255 / .1),
     0 1px 2px rgb(12 10 18 / .05), 0 18px 46px rgb(12 10 18 / .1), 0 6px 22px rgb(85 19 216 / .1);
 }
 .topo.rolou {
   box-shadow:
     inset 0 2px 0 #fff, inset 0 -1.5px 0 rgb(85 19 216 / .14), inset 0 0 0 1px rgb(255 255 255 / .35),
-    inset 0 -12px 20px rgb(255 255 255 / .26), inset 0 0 26px rgb(255 255 255 / .22),
+    inset 0 -6px 12px rgb(255 255 255 / .1),
     0 1px 2px rgb(12 10 18 / .06), 0 14px 40px rgb(12 10 18 / .14), 0 6px 22px rgb(85 19 216 / .12);
 }
 .topo::before, .whats::before {
@@ -566,7 +567,10 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
     0 12px 30px rgb(12 10 18 / .18), 0 4px 14px rgb(30 180 88 / .25);
 }
 .whats svg { filter: drop-shadow(0 1px 1px rgb(0 70 25 / .35)); }
-@media (max-width: 860px) { .topo { --vidro-desfoque: blur(10px) saturate(1.6) brightness(1.05); } } /* celular continua com o desfoque leve */
+@media (max-width: 860px) { .topo { --vidro-desfoque: blur(5px) saturate(1.6) brightness(1.06); } } /* celular: mesmo vidro transparente */
+/* Legibilidade no vidro transparente: halo branco suave atrás do texto e do logo */
+.topo .menu a:not(.menu-cta) { text-shadow: 0 0 2px rgb(255 255 255 / .9), 0 0 10px rgb(255 255 255 / .85); opacity: .92; }
+.topo .marca-logo { filter: drop-shadow(0 0 1px rgb(255 255 255 / .9)) drop-shadow(0 0 8px rgb(255 255 255 / .7)); }
 .whats.visivel:hover {
   box-shadow:
     inset 0 1.5px 0 rgb(255 255 255 / .9), inset 0 -4px 10px rgb(255 255 255 / .26), inset 0 -2px 6px rgb(0 80 30 / .22),
