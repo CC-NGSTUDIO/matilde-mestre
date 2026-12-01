@@ -368,6 +368,9 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
 @media (hover: none), (pointer: coarse), (max-width: 760px) {
   .botao--avatar .botao-ava { left: calc(100% - 32px); }
   .botao--avatar .botao-txt { opacity: 1; transform: none; }
+  /* com o texto sempre à mostra, o botão cresce até caber o texto inteiro antes do rosto */
+  .botao--avatar { width: auto; min-width: 252px; max-width: 100%; padding: 0 64px 0 22px; }
+  .botao--avatar .botao-txt { position: static; letter-spacing: .08em; }
 }
 
 /* ── WhatsApp flutuante ────────────────────────────────────────────────── */
@@ -551,6 +554,7 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
   .momento:not(.momento--primeiro) { display: none; }
   .marcas { overflow-x: auto; }
   .botao--avatar .botao-ava { left: calc(100% - 32px); }
-  .botao--avatar .botao-txt { opacity: 1; transform: none; }
+  .botao--avatar .botao-txt { opacity: 1; transform: none; position: static; letter-spacing: .08em; }
+  .botao--avatar { width: auto; min-width: 252px; max-width: 100%; padding: 0 64px 0 22px; }
   .item-faixa { display: none; }
 }
