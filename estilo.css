@@ -116,7 +116,11 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
   .momento--fim { left: auto; right: var(--gutter); width: min(480px, 34vw); transform: translateY(24px); }
   .momento--fim.ativo { transform: none; }
 }
-.titulo-abertura { margin-bottom: .3em; }
+.titulo-abertura { margin-bottom: .3em; font-size: clamp(30px, 3.5vw, 54px); }
+/* Ilha do primeiro texto compacta, para o vídeo aparecer mais */
+.momento--primeiro { max-width: 420px; }
+.momento--primeiro .painel { padding: clamp(16px, 1.8vw, 28px); }
+.momento--primeiro .apoio { font-size: clamp(14px, 1vw, 16px); }
 .apoio { font-size: clamp(16px, 1.3vw, 20px); margin: 0; }
 .destaque { font-family: var(--fonte-titulo); font-size: clamp(24px, 2.8vw, 42px); line-height: 1.2; color: var(--texto); margin: 0 0 .6em; }
 .destaque:last-child { margin: 0; }
