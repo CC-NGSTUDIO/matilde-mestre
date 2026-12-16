@@ -24,8 +24,25 @@
   <link rel="preload" as="image" href="assets/frames/desktop/f_0001.webp" media="(min-width: 761px)" fetchpriority="high">
   <link rel="preload" as="image" href="assets/frames/mobile/f_0001.webp" media="(max-width: 760px)" fetchpriority="high">
   <link rel="stylesheet" href="estilo.css">
+<style id="cg-estilo">
+.cg{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;color:var(--cg-texto);pointer-events:auto}
+.cg::before{content:"";position:absolute;inset:0;background:var(--cg-fundo);transition:opacity .7s cubic-bezier(.65,0,.35,1) .15s}
+html:not(.cg-on) .cg{display:none}
+html.cg-on .marca-logo{opacity:0}
+.cg-caixa{position:relative;display:grid;justify-items:center;gap:20px;width:min(300px,68vw)}
+.cg-logo{display:block;width:auto;max-width:100%;height:clamp(44px,8vw,72px);transform-origin:center;transition:transform .85s cubic-bezier(.76,0,.24,1);animation:cg-entra 1.3s cubic-bezier(.16,1,.3,1) both}
+@keyframes cg-entra{from{transform:perspective(700px) rotateY(-540deg) scale(.55);opacity:0;filter:blur(8px)}to{transform:none;opacity:1;filter:none}}
+.cg-barra{width:100%;height:2px;border-radius:2px;background:color-mix(in srgb,var(--cg-texto) 18%,transparent);overflow:hidden;transition:opacity .3s}
+.cg-barra i{display:block;height:100%;background:var(--cg-acento);transform-origin:left;transform:scaleX(0)}
+.cg-num{font:600 12px/1 var(--cg-fonte);letter-spacing:.16em;font-variant-numeric:tabular-nums;opacity:.8;transition:opacity .3s}
+.cg.fora{pointer-events:none}
+.cg.fora::before,.cg.fora .cg-barra,.cg.fora .cg-num{opacity:0}
+@media (prefers-reduced-motion:reduce){.cg-logo{animation:none;transition:none}.cg::before{transition:opacity .4s}}
+</style>
+<script src="carregando.js?v=1"></script>
 </head>
 <body>
+<div class="cg" id="carregando" aria-hidden="true" data-alvo=".marca-logo" data-quadros="assets/frames/desktop/f_{n}.webp" data-quadros-m="assets/frames/mobile/f_{n}.webp" data-total="120" data-total-m="80" data-bp="760" style="--cg-fundo:var(--fundo);--cg-texto:var(--texto);--cg-acento:var(--acento);--cg-fonte:var(--fonte-texto)"><div class="cg-caixa"><img class="cg-logo" src="assets/logo.webp" alt="" width="255" height="80"><span class="cg-barra"><i></i></span><span class="cg-num">0%</span></div></div>
 
 <header class="topo">
   <a href="#inicio" class="marca" aria-label="Matilde Mestre, voltar ao início">
