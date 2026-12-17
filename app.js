@@ -13,6 +13,7 @@
   const canvas = cine && cine.querySelector(".cine-canvas");
   if (cine && canvas) {
     const palco = cine.querySelector(".cine-palco");
+    const emPe = matchMedia("(max-width: 860px) and (min-height: 501px), (max-width: 600px)"); // M em cima, texto embaixo (a mesma regra está no CSS)
     const ctx = canvas.getContext("2d", { alpha: false });
     const css = getComputedStyle(document.documentElement);
     const ROXO = css.getPropertyValue("--acento").trim(), LILAS = css.getPropertyValue("--fundo").trim();
@@ -51,7 +52,7 @@
     const PERIMETRO = medida.getTotalLength();
 
     let alvo = 0, atual = 0, rodando = false, naTela = true, andou = null, antes = 0, inicio = 0;
-    let topo = 0, curso = 1, L = 0, A = 0, dpr = 1, escala = 1, ox = 0, oy = 0, largo = true;
+    let topo = 0, curso = 1, L = 0, A = 0, dpr = 1, escala = 1, ox = 0, oy = 0, largo = true, hFim = 1, yFim = 0;
     let entrada = reduzir ? 1 : 0, corre = reduzir ? 1 : 0; // o M se desenha; depois o rasgo corre pela folha
     let T = { e: 1, x: 0, y: 0 }; // posição do M pronto neste quadro
     const mouse = { x: 0, y: 0, quando: -1e9 };
@@ -64,7 +65,13 @@
     const acaso = (i, s) => { const v = Math.sin(i * 127.1 + s * 311.7) * 43758.5453; return (v - Math.floor(v)) * 2 - 1; };
     const ruido = (t, s) => { const i = Math.floor(t), f = t - i, k = f * f * (3 - 2 * f); return acaso(i, s) * (1 - k) + acaso(i + 1, s) * k; };
     const riscarRasgo = () => {
-      const [ax, ay, bx, by] = largo ? [L * 0.2, A, L, A * 0.12] : [0, A * 0.5, L, A * 0.12];
+      let pe = L * 0.2; // onde o rasgo começa embaixo; em tela baixa ele vai para a direita até não passar sob o texto
+      for (const { el } of momentos) {
+        if (el.matches(".momento--fim")) continue;
+        const dir = el.offsetLeft + el.querySelector("p:last-child").offsetWidth + 70, q = (A - el.offsetTop - el.offsetHeight / 2) / (A * 0.88);
+        pe = Math.max(pe, (dir - L * q) / (1 - q));
+      }
+      const [ax, ay, bx, by] = largo ? [pe, A, L, A * 0.12] : [0, A * 0.5, L, A * 0.12];
       const c = Math.hypot(bx - ax, by - ay), sobra = 120;
       Object.assign(R, { dx: (bx - ax) / c, dy: (by - ay) / c, comp: c + sobra * 2 });
       R.nx = -R.dy; R.ny = R.dx; R.x = ax - R.dx * sobra; R.y = ay - R.dy * sobra;
@@ -112,7 +119,7 @@
 
     /* O cursor "Matilde" ajusta os pontos do M e, de vez em quando, puxa o rasgo: mostra que dá para mexer */
     const AJUSTES = [{ u: 0.44, puxa: 1 }, [15, -46, -34], [4, 40, 30], { u: 0.62, puxa: 1 }, [9, -38, 34], [24, 38, -12]];
-    const bot = { i: 0, t: 0, x: 0, y: 0, x0: 0, y0: 0, vis: 0 };
+    const bot = { voltas: 0, i: 0, t: 0, x: 0, y: 0, x0: 0, y0: 0, vis: 0 };
     const suave = (t) => 1 - Math.pow(1 - limita(t), 4);
     const moverBot = (dt) => { // tudo em pixels da tela
       const a = AJUSTES[bot.i], p = !a.puxa && pontos[a[0] % pontos.length], q = largo ? 110 : 52;
@@ -124,13 +131,14 @@
       bot.x = bot.x0 + (bx - bot.x0) * ida + vx * puxa;
       bot.y = bot.y0 + (by - bot.y0) * ida + vy * puxa;
       const pega = bot.t > 1 && (p ? { p, x: a[1] * puxa, y: a[2] * puxa } : { u: a.u, q: q * puxa });
+      if (bot.t > 2.5 && bot.i === AJUSTES.length - 1) bot.voltas++; // depois de 2 voltas (30 s) sem ninguém mexer, descansa
       if (bot.t > 2.5) Object.assign(bot, { i: (bot.i + 1) % AJUSTES.length, t: 0, x0: bot.x, y0: bot.y });
       return pega;
     };
     const molas = (dt, livre, agora) => { // pontos do M e bordas do rasgo voltam ao lugar como molas
       const meu = agora - mouse.quando < 2500 || arrasto; // o visitante está mexendo
-      const pega = livre && !meu && corre === 1 ? moverBot(dt) : null;
-      bot.vis += ((livre && !meu && corre === 1 ? 1 : 0) - bot.vis) * Math.min(1, dt * 8);
+      const age = livre && !meu && corre === 1 && bot.voltas < 2, pega = age ? moverBot(dt) : null;
+      bot.vis += ((age ? 1 : 0) - bot.vis) * Math.min(1, dt * 8);
       const mx = (mouse.x - T.x) / T.e, my = (mouse.y - T.y) / T.e;
       let mexendo = 0;
       for (const p of pontos) {
@@ -192,8 +200,8 @@
       // 1º abre o lado que não tem texto; depois sai o outro e o M pronto sobe, como assinatura
       lados[largo ? 1 : 0].abre = faixa(p, 0.22, 0.4) * lados[largo ? 1 : 0].fim;
       lados[largo ? 0 : 1].abre = faixa(p, 0.6, 0.78) * lados[largo ? 0 : 1].fim;
-      const z = faixa(p, 0.66, 0.84), eFim = (A * 0.14) / AM, e = escala + (eFim - escala) * z;
-      T = { e, x: ox + (L / 2 - (LM * eFim) / 2 - ox) * z, y: oy + (A * 0.19 - oy) * z };
+      const z = faixa(p, 0.66, 0.84), eFim = hFim / AM, e = escala + (eFim - escala) * z;
+      T = { e, x: ox + (L / 2 - (LM * eFim) / 2 - ox) * z, y: oy + (yFim - oy) * z };
       const m = contorno();
 
       // Por baixo da folha: o lilás da página e o M pronto
@@ -238,14 +246,17 @@
     const medir = () => {
       topo = cine.getBoundingClientRect().top + scrollY;
       curso = Math.max(1, cine.offsetHeight - innerHeight);
-      L = canvas.clientWidth; A = canvas.clientHeight; largo = L > 860;
+      L = canvas.clientWidth; A = canvas.clientHeight; largo = !emPe.matches;
       const d = Math.min(window.devicePixelRatio || 1, 2), w = Math.round(L * d), h = Math.round(A * d);
       if (w !== canvas.width || h !== canvas.height) { canvas.width = w; canvas.height = h; }
       dpr = d;
-      const cab = 92, alto = (A - 32 - cab) * (largo ? 1 : 0.58); // PC: M à direita do texto; celular: M em cima
+      const cab = 92, alto = (A - 32 - cab) * (largo ? 1 : A < 640 ? 0.48 : 0.58); // PC: M à direita do texto; celular: M em cima
       escala = Math.min((alto * (largo ? 0.86 : 0.88)) / AM, (L * (largo ? 0.43 : 0.8)) / LM);
       ox = (largo ? L * 0.715 : L / 2) - (LM * escala) / 2; oy = cab + (alto - AM * escala) / 2;
       T = { e: escala, x: ox, y: oy };
+      // O M final fica logo acima do último título, sem encostar nele nem na barra
+      const fim = cine.querySelector(".momento--fim"), titulo = fim.offsetTop - fim.offsetHeight / 2 + fim.querySelector(".destaque").offsetTop, vao = Math.max(18, A * 0.06);
+      hFim = limita(titulo - vao - 80, 24, A * 0.14); yFim = titulo - vao - hFim;
       riscarRasgo();
     };
     const progresso = () => limita((scrollY - topo) / curso);
@@ -273,7 +284,7 @@
       desenhar(atual);
       atualizarMomentos(atual);
       // Parado e sem ninguém mexendo depois do 1º capítulo, não gasta nada
-      if (naTela && (livre || mexendo || atual !== alvo || bot.vis > 0.02 || agora - mouse.quando < 2500)) requestAnimationFrame(passo);
+      if (naTela && ((livre && (corre < 1 || bot.voltas < 2)) || mexendo || atual !== alvo || bot.vis > 0.02 || agora - mouse.quando < 2500)) requestAnimationFrame(passo);
       else rodando = false;
     };
     const acordar = () => {
@@ -289,7 +300,7 @@
       atualizarMomentos(progresso());
       acordar();
       addEventListener("scroll", acordar, { passive: true });
-      const tocar = (ev) => { mouse.x = ev.clientX; mouse.y = ev.clientY - palco.getBoundingClientRect().top; mouse.quando = performance.now(); acordar(); };
+      const tocar = (ev) => { mouse.x = ev.clientX; mouse.y = ev.clientY - palco.getBoundingClientRect().top; mouse.quando = performance.now(); bot.voltas = 0; acordar(); };
       palco.addEventListener("pointerdown", (ev) => {
         tocar(ev);
         const r = noRasgo(mouse.x, mouse.y);
@@ -341,7 +352,7 @@
   let formNaTela = false; // o botão flutuante se recolhe para não cobrir o "Enviar"
   const aoRolar = () => {
     topo && topo.classList.toggle("rolou", scrollY > 40);
-    whats && whats.classList.toggle("visivel", scrollY > innerHeight * 0.6 && !formNaTela);
+    whats && whats.classList.toggle("visivel", scrollY > (cine && innerWidth <= 860 ? cine.offsetHeight - innerHeight * 1.5 : innerHeight * 0.6) && !formNaTela); // no celular, só depois dos textos da abertura
   };
   const formEl = document.querySelector(".form");
   if (formEl) new IntersectionObserver(([e]) => { formNaTela = e.isIntersecting; aoRolar(); }).observe(formEl);
