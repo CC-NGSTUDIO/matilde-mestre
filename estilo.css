@@ -1,15 +1,16 @@
 
 /* ── Tokens: ajuste pela identidade visual do cliente ───────────────────── */
 :root {
-  --fundo: #F5F6F7;          /* Soft White: MESMA cor usada nos prompts das imagens */
-  --fundo-2: #ECEDF0;
+  --fundo: #E7E0FF;          /* lilás da logo: é também a cor em que a abertura termina */
+  --fundo-2: #D8CDFB;
+  --noite: #0C0618;          /* fundo do retrato ilustrado: a seção Sobre usa a mesma cor */
   --texto: #1D1D1F;          /* Deep Black */
   --texto-suave: #4E4C57;
   --acento: #5513D8;         /* roxo da marca */
   --acento-texto: #FFFFFF;
   --violeta: #0c0a12;        /* tom de violeta profundo */
   --prata: #C9CBCD;          /* Silver Aluminum */
-  --cinza: #A6A8AA;          /* Metal Gray */
+  --cinza: #66617A;          /* cinza com violeta: lê bem sobre o lilás */
   --linha: rgb(29 29 31 / 0.10);
   --painel: rgb(245 246 247 / 0.74);
   --mistura: multiply;       /* tema claro */
@@ -22,13 +23,6 @@
   --largura: 1240px;
   --ease: cubic-bezier(.2, .7, .1, 1);
 }
-/* Tema claro (marcas de luz, saúde, casamento etc.): troque os tokens assim
-:root {
-  --fundo: #f4efe7; --fundo-2: #ebe4d8; --texto: #1d1a16; --texto-suave: #5d564c;
-  --linha: rgb(29 26 22 / .12); --painel: rgb(244 239 231 / .7); --mistura: multiply;
-}
-*/
-
 *, *::before, *::after { box-sizing: border-box; }
 html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; overflow-x: clip; }
 body {
@@ -39,15 +33,6 @@ body {
   overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
-/* Grão de filme: tira o aspecto "liso de IA".
-   Otimizado: textura pronta (grao.webp) em vez de filtro SVG calculado ao vivo
-   numa camada 4x maior que a tela. Parado: animado, forçava a tela inteira
-   (com os vidros) a ser redesenhada 4x por segundo mesmo sem ninguém mexer. */
-body::after {
-  content: ""; position: fixed; inset: 0; z-index: 90; pointer-events: none; opacity: .035;
-  background: url("assets/grao.webp") repeat;
-}
-
 img { max-width: 100%; display: block; }
 a { color: inherit; }
 h1, h2, h3 { font-family: var(--fonte-titulo); font-weight: 400; line-height: 1.04; margin: 0 0 .5em; letter-spacing: -.012em; text-wrap: balance; }
@@ -59,95 +44,58 @@ h1 em, h2 em, .destaque em { font-style: italic; color: var(--acento); }
 p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
 
 /* ── Topo ──────────────────────────────────────────────────────────────── */
-/* Floating Glass Navbar · Island Header: uma ilha de vidro solta do topo */
+/* Barra larga e limpa: logo e "Fale comigo". Ao rolar, a logo se fecha no M; mouse ou teclado no M abre o nome de novo */
 .topo {
-  position: fixed; z-index: 50; top: 16px; left: 50%;
-  transform: translateX(-50%);
-  width: min(960px, calc(100% - 32px));
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  padding: 10px 10px 10px 24px; border-radius: 999px;
+  --logo: 40px; /* altura da logo; o M ocupa 1,03 x a altura, a logo inteira 3,19 x */
+  position: fixed; z-index: 50; top: 16px; left: 50%; transform: translateX(-50%);
+  width: min(960px, calc(100% - 32px)); display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 10px 10px 10px 15px; border-radius: 999px;
   transition: top .5s var(--ease), padding .5s var(--ease), width .6s var(--ease), box-shadow .5s;
 }
-.topo.rolou { top: 10px; width: min(900px, calc(100% - 24px)); padding: 7px 7px 7px 20px; }
-.marca { text-decoration: none; display: flex; align-items: center; }
-.marca-logo { height: 40px; width: auto; transition: height .5s var(--ease), transform .5s var(--ease); }
-.marca:hover .marca-logo { transform: scale(1.04) rotate(-1deg); }
-.topo.rolou .marca-logo { height: 34px; }
-.marca-texto { font-family: var(--fonte-titulo); font-size: 22px; letter-spacing: .02em; }
-.menu { display: flex; gap: 6px; align-items: center; font-size: 14px; letter-spacing: .03em; }
-.menu a { position: relative; text-decoration: none; padding: 10px 16px; border-radius: 999px; color: var(--texto); opacity: .78; transition: opacity .3s, background .3s, color .3s; }
-.menu a:hover { opacity: 1; background: rgb(255 255 255 / .55); }
-/* Traço roxo que cresce do centro no hover */
-.menu a:not(.menu-cta)::after {
-  content: ""; position: absolute; left: 16px; right: 16px; bottom: 6px; height: 1.5px; border-radius: 2px;
-  background: var(--acento); transform: scaleX(0); transition: transform .45s var(--ease);
-}
-.menu a:not(.menu-cta):hover::after { transform: scaleX(1); }
-.menu a:not(.menu-cta):hover { color: var(--acento); }
-.menu-cta { color: var(--acento) !important; font-weight: 600; opacity: 1 !important; margin-left: 4px; }
+.topo.rolou { --logo: 34px; top: 10px; width: min(900px, calc(100% - 24px)); padding: 7px 7px 7px 13px; }
+.marca { display: flex; align-items: center; box-sizing: border-box; height: 44px; padding-left: 9px; overflow: hidden; text-decoration: none; width: calc(var(--logo) * 3.1875 + 9px); transition: width .6s var(--ease); }
+.marca-logo { flex: none; height: var(--logo); width: auto; max-width: none; transition: height .5s var(--ease); }
+html:not(.cg-on) .topo.rolou .marca:not(:hover, :focus-visible) { width: calc(var(--logo) * 1.03 + 9px); } /* só fecha depois da tela de abertura */
+.menu { display: flex; align-items: center; font-size: 14px; letter-spacing: .03em; }
+.menu-cta { position: relative; padding: 10px 18px; border-radius: 999px; text-decoration: none; white-space: nowrap; color: var(--acento) !important; font-weight: 600; }
 @media (max-width: 760px) {
-  .menu a:not(.menu-cta) { display: none; }
-  .topo { top: 12px; width: calc(100% - 24px); padding: 7px 7px 7px 16px; }
-  .marca-logo, .topo.rolou .marca-logo { height: 28px; }
+  .topo { --logo: 34px; top: 12px; width: calc(100% - 24px); padding: 7px 7px 7px 9px; }
 }
 
-/* ── Abertura cinematográfica ──────────────────────────────────────────── */
+/* ── Abertura: o M em vetor ────────────────────────────────────────────── */
 .cine { position: relative; height: var(--altura, 400vh); }
-.cine-palco { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
+.cine-palco { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: var(--acento); touch-action: pan-y; } /* pan-y: no celular, puxar para o lado mexe no rasgo e rolar continua normal */
 .cine-canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-.cine-vinheta {
-  position: absolute; inset: 0; pointer-events: none;
-  background:
-    radial-gradient(120% 90% at 50% 45%, transparent 60%, rgb(12 10 18 / .14) 100%),
-    linear-gradient(to bottom, transparent 70%, var(--fundo) 100%);
-}
+/* O texto fica direto na cor, sem caixa; pointer-events só no que é clicável, para o M sentir o mouse */
 .momento {
-  position: absolute; inset: auto var(--gutter) calc(var(--faixa-altura) + 6vh); max-width: 640px;
-  opacity: 0; transform: translateY(24px); filter: blur(6px);
-  transition: opacity .7s var(--ease), transform .9s var(--ease), filter .7s var(--ease);
-  pointer-events: none;
+  position: absolute; left: max(var(--gutter), calc(50% - var(--largura) / 2)); width: min(38vw, 520px);
+  top: calc(92px + (100svh - 92px - 32px) / 2);
+  color: #fff; opacity: 0; transform: translateY(calc(-50% + 24px)); filter: blur(6px); pointer-events: none;
+  transition: opacity .6s var(--ease), transform .8s var(--ease), filter .6s var(--ease);
 }
-.momento.ativo { opacity: 1; transform: none; filter: none; pointer-events: auto; }
-.momento--direita { left: auto; right: var(--gutter); }
-.momento--centro { left: 50%; right: auto; transform: translate(-50%, 24px); text-align: center; width: min(640px, calc(100% - 2 * var(--gutter))); }
-.momento--centro.ativo { transform: translate(-50%, 0); }
-/* PC: no fim da abertura a arte fica à esquerda, então o último texto vai para a direita */
-@media (min-width: 861px) {
-  .momento--fim { left: auto; right: var(--gutter); width: min(400px, 32vw); transform: translateY(24px); }
-  .momento--fim.ativo { transform: none; }
-}
-.titulo-abertura { margin-bottom: .3em; font-size: clamp(30px, 3.5vw, 54px); }
-/* Ilhas de texto da abertura compactas, para o vídeo aparecer mais */
-.momento { max-width: 420px; }
-.momento--centro { width: min(420px, calc(100% - 2 * var(--gutter))); }
-.momento .painel { padding: clamp(16px, 1.8vw, 28px); }
-.momento .apoio, .momento .painel > p:not(.destaque) { font-size: clamp(14px, 1vw, 16px); }
-.momento .destaque { font-size: clamp(20px, 2vw, 30px); }
-.apoio { font-size: clamp(16px, 1.3vw, 20px); margin: 0; }
-.destaque { font-family: var(--fonte-titulo); font-size: clamp(24px, 2.8vw, 42px); line-height: 1.2; color: var(--texto); margin: 0 0 .6em; }
-.destaque:last-child { margin: 0; }
+.momento.ativo { opacity: 1; transform: translateY(-50%); filter: none; }
+.momento.ativo a { pointer-events: auto; }
+.titulo-abertura { margin-bottom: .36em; font-size: clamp(40px, 4.9vw, 70px); line-height: 1; }
+.momento p { font-size: clamp(16px, 1.25vw, 19px); color: #E7E0FF; margin: 0; max-width: 42ch; }
+.momento .destaque { font-family: var(--fonte-titulo); font-size: clamp(34px, 4.1vw, 60px); line-height: 1.04; letter-spacing: -.012em; color: #fff; margin: 0 0 .4em; text-wrap: balance; }
+.momento h1 em, .momento .destaque em { color: #CDBBFF; font-style: italic; }
+/* Último capítulo: o M já cobriu a tela e virou o fundo lilás da página */
+.momento--fim { left: 50%; width: min(760px, calc(100% - 2 * var(--gutter))); text-align: center; transform: translate(-50%, calc(-50% + 24px)); }
+.momento--fim.ativo { transform: translate(-50%, -50%); }
+.momento--fim .destaque { color: var(--texto); font-size: clamp(38px, 4.9vw, 70px); margin-bottom: .55em; }
+.momento--fim .destaque em { color: var(--acento); }
 
-/* ── Faixa de marcas no pé do hero (passa sem parar; pausa no hover) ──── */
-:root { --faixa-altura: 92px; }
+/* ── Fita das marcas: diagonal, entre a abertura e o portfólio (pausa no hover e fora da tela) */
 .marcas {
-  position: absolute; left: 0; right: 0; bottom: 0; height: var(--faixa-altura); z-index: 2;
-  display: flex; align-items: center; overflow: hidden;
-  background: linear-gradient(180deg, rgb(255 255 255 / .42), rgb(245 246 247 / .26));
-  border-top: 1px solid rgb(255 255 255 / .6);
-  backdrop-filter: blur(14px) saturate(1.4); -webkit-backdrop-filter: blur(14px) saturate(1.4);
-  box-shadow: inset 0 1px 0 rgb(255 255 255 / .9), 0 -10px 40px rgb(12 10 18 / .06);
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
-          mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  position: relative; z-index: 2; width: 108vw; margin: 2.5vw 0 2.5vw -4vw; padding: 26px 0; overflow: hidden;
+  background: var(--acento); transform: rotate(-3.5deg);
 }
 .marcas-trilho { display: flex; width: max-content; animation: faixa 38s linear infinite; }
-.marcas:hover .marcas-trilho, .cine.fora .marcas-trilho { animation-play-state: paused; }
+.marcas:hover .marcas-trilho, .marcas.fora .marcas-trilho { animation-play-state: paused; }
 .marcas-lista { display: flex; align-items: center; gap: clamp(48px, 6vw, 96px); margin: 0; padding: 0 clamp(24px, 3vw, 48px); list-style: none; }
 .marcas-lista li { flex: none; }
-.marcas-lista img {
-  height: 38px; width: auto; max-width: none; opacity: .72; filter: saturate(.9);
-  transition: opacity .4s, transform .5s var(--ease), filter .4s;
-}
-.marcas-lista li:hover img { opacity: 1; transform: scale(1.12); filter: saturate(1.2) drop-shadow(0 6px 14px rgb(85 19 216 / .3)); }
+.marcas-lista img { height: 42px; width: auto; max-width: none; transition: transform .5s var(--ease); }
+.marcas-lista li:hover img { transform: scale(1.1); }
 @keyframes faixa { to { transform: translateX(-50%); } }
 
 /* ── Painéis (todo texto mora num painel) ──────────────────────────────── */
@@ -160,7 +108,6 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
   backdrop-filter: blur(18px) saturate(1.1);
   -webkit-backdrop-filter: blur(18px) saturate(1.1);
 }
-.painel--vidro { background: rgb(245 246 247 / .62); box-shadow: 0 20px 60px rgb(12 10 18 / .08); }
 .painel > :last-child { margin-bottom: 0; }
 .rotulo { display: block; font-size: 12px; letter-spacing: .3em; color: var(--acento); margin-bottom: 18px; }
 
@@ -274,34 +221,24 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
   .item-desc { text-align: left; }
 }
 
-/* ── Arte: imagens fundidas ao fundo (nunca retângulo com borda) ───────── */
-/* Sem mix-blend-mode: a seção é isolada e sem fundo próprio, então o "multiply"
-   não mudava nada na tela, só custava uma camada extra de composição. */
-.arte {
-  position: absolute; z-index: -1; pointer-events: none;
-  object-fit: cover;
-  -webkit-mask-composite: source-in; mask-composite: intersect;
+/* ── Fundos: blocos de cor da marca com as curvas do M por trás ─────────── */
+/* SVG parado e leve (3 KB): o mesmo desenho da abertura, ampliado */
+.trabalhos { isolation: isolate; overflow: clip; }
+.trabalhos::before, #servicos::before, .secao--contato::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .3;
+  background: url("assets/curvas-roxas.svg") no-repeat;
 }
-.arte--direita, .arte--esquerda { top: 0; bottom: 0; width: 64vw; height: 100%; }
-.arte--direita {
-  right: 0;
-  -webkit-mask-image: linear-gradient(to left, #000 38%, transparent 96%), linear-gradient(to bottom, transparent, #000 18%, #000 80%, transparent);
-          mask-image: linear-gradient(to left, #000 38%, transparent 96%), linear-gradient(to bottom, transparent, #000 18%, #000 80%, transparent);
+.trabalhos::before {
+  --c: url("assets/curvas-roxas.svg");
+  background: var(--c) calc(50% + 46vw) 1% / 1500px no-repeat, var(--c) calc(50% - 50vw) 48% / 1700px no-repeat, var(--c) calc(50% + 50vw) 99% / 1500px no-repeat;
 }
-.arte--esquerda {
-  left: 0;
-  -webkit-mask-image: linear-gradient(to right, #000 38%, transparent 96%), linear-gradient(to bottom, transparent, #000 18%, #000 80%, transparent);
-          mask-image: linear-gradient(to right, #000 38%, transparent 96%), linear-gradient(to bottom, transparent, #000 18%, #000 80%, transparent);
-}
-.arte--fundo {
-  inset: 0; width: 100%; height: 100%; opacity: .5;
-  /* closest-side: a elipse zera exatamente na borda, então nunca sobra linha reta */
-  -webkit-mask-image: radial-gradient(closest-side, #000 35%, transparent 100%), linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
-          mask-image: radial-gradient(closest-side, #000 35%, transparent 100%), linear-gradient(to bottom, transparent, #000 22%, #000 78%, transparent);
-}
-.arte--suave { opacity: .32; }
-/* Parallax leve aplicado pelo app.js */
-.arte.parallax { will-change: transform; }
+#servicos::before { background-position: calc(50% - 34vw) 40%; background-size: 1600px; }
+.secao--contato::before { background-image: url("assets/curvas-claras.svg"); background-position: calc(50% + 38vw) 12%; background-size: 1500px; opacity: .34; }
+
+#sobre { background: var(--noite); border-radius: clamp(28px, 3.4vw, 48px); }
+.arte--retrato { position: absolute; z-index: -1; right: max(0px, calc(50% - var(--largura) / 2 - 40px)); bottom: 0; width: min(50vw, 92vh, 720px); height: auto; }
+@media (min-width: 861px) { #sobre .secao-grade { grid-template-columns: minmax(0, min(560px, 45vw)) 1fr; } } /* o texto nunca passa por cima do rosto */
+.arte.parallax { will-change: auto; }
 
 /* ── Contato ───────────────────────────────────────────────────────────── */
 .secao--contato { justify-items: center; gap: 28px; }
@@ -422,12 +359,6 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
   box-shadow: var(--vidro-brilho), var(--vidro-sombra);
 }
 .topo.rolou { box-shadow: var(--vidro-brilho), 0 1px 2px rgb(12 10 18 / .06), 0 14px 40px rgb(12 10 18 / .13); }
-/* Blocos da abertura: um pouco mais de leite no vidro para ler sobre o vídeo */
-.painel--vidro {
-  background:
-    radial-gradient(130% 90% at 0% 0%, rgb(255 255 255 / .6), transparent 46%),
-    linear-gradient(160deg, rgb(255 255 255 / .58), rgb(245 246 247 / .38) 58%, rgb(255 255 255 / .5));
-}
 /* Borda de luz: aro que acende nos cantos, como a lâmina de vidro */
 .topo::before, .painel::before, .botao::before, .whats::before, .menu-cta::before {
   content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
@@ -513,10 +444,10 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
    (barra do topo, blocos sobre o vídeo e sobre as artes). Botões, campos,
    WhatsApp e rodapé já são quase opacos: o desfoque não aparecia, só custava.
    O visual de vidro (reflexos, aro de luz, sombras) continua em todos.     */
-.botao, .whats, .campo input, .campo textarea, .painel:not(.painel--vidro) {
+.botao, .whats, .campo input, .campo textarea, .painel {
   backdrop-filter: none; -webkit-backdrop-filter: none;
 }
-.painel:not(.painel--vidro):not(.rodape-painel) { background-color: rgb(245 246 247 / .3); }
+.painel:not(.rodape-painel) { background-color: rgb(245 246 247 / .3); }
 /* Serviços e Contato: a arte atrás das caixas já vem desfocada no arquivo
    (servicos-desfoque.webp / contato-desfoque.webp). O desfoque ao vivo era
    refeito a cada quadro enquanto a faixa roxa corria ou o grupo abria. */
@@ -524,11 +455,10 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
 .itens li { contain: paint; } /* a faixa que corre só repinta o próprio item */
 /* Celular: GPU mais fraca. Desfoque só na barra do topo, nos blocos do vídeo e na faixa de marcas */
 @media (max-width: 860px) {
-  .painel:not(.painel--vidro), .peca-ver { backdrop-filter: none; -webkit-backdrop-filter: none; }
-  .painel:not(.painel--vidro):not(.rodape-painel) { background-color: rgb(245 246 247 / .6); }
+  .painel, .peca-ver { backdrop-filter: none; -webkit-backdrop-filter: none; }
+  .painel:not(.rodape-painel) { background-color: rgb(245 246 247 / .6); }
   .peca-ver { background: rgb(12 10 18 / .42); }
-  .topo, .painel--vidro { --vidro-desfoque: blur(10px) saturate(1.3); }
-  .marcas { backdrop-filter: blur(8px) saturate(1.3); -webkit-backdrop-filter: blur(8px) saturate(1.3); }
+  .topo { --vidro-desfoque: blur(10px) saturate(1.3); }
 }
 
 /* ── Reforço do vidro líquido no topo e no WhatsApp (30/11/2026) ───────────
@@ -573,19 +503,50 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
     0 16px 36px rgb(30 180 88 / .42);
 }
 
+/* ── Texto e caixas sobre as seções coloridas ──────────────────────────── */
+/* Topo quase opaco: a logo é roxa e a abertura também */
+.topo { background: linear-gradient(180deg, rgb(255 255 255 / .97), rgb(246 242 255 / .93)); }
+/* Caixas mais cheias: as curvas do fundo não passam por trás do texto */
+.trabalhos .painel, #servicos .painel { background-color: rgb(246 243 255 / .86); }
+/* Leitura, toque e âncora do formulário */
+.cliente-rotulo { font-size: 12px; letter-spacing: .2em; }
+.campo input, .campo textarea { scroll-margin-top: 140px; }
+.rodape-links a { display: inline-flex; align-items: center; min-height: 44px; min-width: 44px; justify-content: center; }
+.rodape-links a::after { bottom: 8px; }
+.marca { min-height: 44px; }
+@media (hover: hover) and (min-width: 761px) { .botao--largo { width: 322px; } .chamada .botao--avatar { width: 266px; } .momento--fim .botao--avatar { width: 290px; } } /* o texto não encosta no rosto */
+.menu-cta { min-height: 44px; display: inline-flex; align-items: center; }
+/* Sobre: texto direto no violeta profundo, sem caixa */
+#sobre .painel { background: none; border: 0; box-shadow: none; padding: 0; color: #fff; }
+#sobre .painel::before, #sobre .painel::after, .chamada::before, .chamada::after { display: none; }
+#sobre .rotulo, #sobre h2 em { color: #CDBBFF; }
+#sobre .painel p { color: #D9D2EE; }
+/* Contato e rodapé: o roxo da abertura volta para fechar a página */
+.secao--contato { background: var(--acento); border-radius: clamp(28px, 3.4vw, 48px) clamp(28px, 3.4vw, 48px) 0 0; }
+.rodape { background: var(--acento); }
+.painel.chamada, .painel.chamada:hover { background: none; border: 0; box-shadow: none; padding: 0 0 clamp(16px, 3vw, 40px); }
+.chamada-titulo { color: #fff; font-size: clamp(38px, 4.9vw, 70px); }
+.chamada-titulo em, .chamada-titulo > span { color: #CDBBFF; }
+.chamada-titulo > span em { color: #fff; }
+.chamada .botao { color: var(--acento); background: linear-gradient(180deg, #fff, #E7E0FF); border-color: #fff; box-shadow: 0 10px 26px rgb(12 6 24 / .25); }
+.painel.painel--form { background: #F7F4FF; border-color: #fff; box-shadow: 0 30px 70px rgb(12 6 24 / .28); }
+.secao--contato :focus-visible, #sobre :focus-visible, .momento :focus-visible { outline-color: #fff; }
+.painel--form :focus-visible, .momento--fim :focus-visible { outline-color: var(--acento); }
+
 /* ── Celular ───────────────────────────────────────────────────────────── */
 @media (max-width: 860px) {
   .secao { padding: 14vh var(--gutter); min-height: auto; }
   .secao-grade, .secao-grade--direita { grid-template-columns: 1fr; }
+  .momento { left: var(--gutter); right: var(--gutter); width: auto; top: calc(92px + (100svh - 92px - 32px) * .6); transform: translateY(24px); }
+  .momento.ativo { transform: none; }
+  .momento--fim { right: auto; left: 50%; width: calc(100% - 2 * var(--gutter)); top: 50%; transform: translate(-50%, calc(-50% + 24px)); }
+  .momento--fim.ativo { transform: translate(-50%, -50%); }
+  #sobre { padding-bottom: 0; }
+  .arte--retrato { position: static; order: 2; width: calc(100% + 2 * var(--gutter)); max-width: none; margin: 24px calc(-1 * var(--gutter)) 0; }
   .secao-grade--direita > .painel { grid-column: 1; }
-  .arte--direita, .arte--esquerda { left: 0; right: 0; width: 100%; height: 70%; opacity: .55;
-    -webkit-mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 55%, transparent);
-            mask-image: linear-gradient(to bottom, transparent, #000 25%, #000 55%, transparent); }
-  .momento, .momento--direita { left: var(--gutter); right: var(--gutter); bottom: calc(var(--faixa-altura) + 4vh); }
-  .momento--centro { left: 50%; right: auto; }
-  :root { --faixa-altura: 68px; }
+  .marcas { transform: rotate(-5deg); padding: 18px 0; margin-block: 24px; }
   .marcas-lista { gap: 44px; }
-  .marcas-lista img { height: 26px; }
+  .marcas-lista img { height: 30px; }
   .chamada-botoes { justify-items: start; }
 }
 
@@ -594,7 +555,9 @@ p { margin: 0 0 1em; color: var(--texto-suave); text-wrap: pretty; }
   .revelar, .momento--primeiro { opacity: 1; transform: none; filter: none; }
   .cine { height: 100svh; }
   .momento:not(.momento--primeiro) { display: none; }
-  .marcas { overflow-x: auto; }
+  .marcas-trilho { width: auto; }
+  .marcas-lista { flex-wrap: wrap; justify-content: center; gap: 24px 48px; padding: 0 6vw; }
+  .marcas [aria-hidden] { display: none; }
   .botao--avatar .botao-ava { left: calc(100% - 32px); }
   .botao--avatar .botao-txt { opacity: 1; transform: none; position: static; letter-spacing: .08em; }
   .botao--avatar { width: auto; min-width: 252px; max-width: 100%; padding: 0 64px 0 22px; }

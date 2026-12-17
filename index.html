@@ -15,15 +15,13 @@
   <meta property="og:image:height" content="670">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="canonical" href="https://matildemestre.cc/">
-  <meta name="theme-color" content="#F5F6F7">
+  <meta name="theme-color" content="#5513D8">
   <link rel="icon" href="assets/logo-monograma.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Manrope:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="preload" as="image" href="assets/frames/desktop/f_0001.webp" media="(min-width: 761px)" fetchpriority="high">
-  <link rel="preload" as="image" href="assets/frames/mobile/f_0001.webp" media="(max-width: 760px)" fetchpriority="high">
-  <link rel="stylesheet" href="estilo.css">
+  <link rel="stylesheet" href="estilo.css?v=9">
 <style id="cg-estilo">
 .cg{position:fixed;inset:0;z-index:2147483000;display:grid;place-items:center;color:var(--cg-texto);overflow:hidden;--m:clamp(20px,5vw,56px)}
 html:not(.cg-on) .cg{display:none}
@@ -66,64 +64,59 @@ html.cg-on .marca-logo{opacity:0}
 <script src="carregando.js?v=4"></script>
 </head>
 <body>
-<div class="cg" id="carregando" aria-hidden="true" data-alvo=".marca-logo" data-menu=".topo .menu > *" data-min="2450" data-quadros="assets/frames/desktop/f_{n}.webp" data-quadros-m="assets/frames/mobile/f_{n}.webp" data-total="120" data-total-m="80" data-bp="760" style="--cg-titulo:var(--fonte-titulo);--cg-fundo:var(--fundo);--cg-texto:var(--texto);--cg-acento:var(--acento);--cg-linha:var(--acento);--cg-fonte:var(--fonte-texto);--cg-h:clamp(64px,11vw,116px)"><div class="cg-fundo"></div><span class="cg-giga">Design</span><div class="cg-palco"><div class="cg-cena"><div class="mm-caixa"><span class="mm-rotulo">Matilde Mestre</span><i class="mm-alca" style="--x:0;--y:0"></i><i class="mm-alca" style="--x:1;--y:0"></i><i class="mm-alca" style="--x:0;--y:1"></i><i class="mm-alca" style="--x:1;--y:1"></i></div><svg class="mm-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2l17 9-7.5 1.6L9 20z" fill="#1D1D1F" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div><img class="cg-logo" src="assets/logo.webp" alt="" width="255" height="80"></div><div class="cg-info"><span>Carregando</span><span class="cg-barra"><i></i></span><span class="cg-num">0%</span></div></div>
+<div class="cg" id="carregando" aria-hidden="true" data-alvo=".marca-logo" data-menu=".topo .menu > *" data-min="2450" style="--cg-titulo:var(--fonte-titulo);--cg-fundo:var(--fundo);--cg-texto:var(--texto);--cg-acento:var(--acento);--cg-linha:var(--acento);--cg-fonte:var(--fonte-texto);--cg-h:clamp(64px,11vw,116px)"><div class="cg-fundo"></div><span class="cg-giga">Design</span><div class="cg-palco"><div class="cg-cena"><div class="mm-caixa"><span class="mm-rotulo">Matilde Mestre</span><i class="mm-alca" style="--x:0;--y:0"></i><i class="mm-alca" style="--x:1;--y:0"></i><i class="mm-alca" style="--x:0;--y:1"></i><i class="mm-alca" style="--x:1;--y:1"></i></div><svg class="mm-cursor" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2l17 9-7.5 1.6L9 20z" fill="#1D1D1F" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></div><img class="cg-logo" src="assets/logo.webp" alt="" width="255" height="80"></div><div class="cg-info"><span>Carregando</span><span class="cg-barra"><i></i></span><span class="cg-num">0%</span></div></div>
 
 <header class="topo">
   <a href="#inicio" class="marca" aria-label="Matilde Mestre, voltar ao início">
     <img src="assets/logo.webp" alt="Matilde Mestre" class="marca-logo" width="255" height="80" fetchpriority="high">
   </a>
-  <nav class="menu" aria-label="Seções">
-    <a href="#portfolio">Portfólio</a>
-    <a href="#sobre">Sobre</a>
-    <a href="#servicos">Serviços</a>
-    <a href="#contato" class="menu-cta">Fale comigo</a>
-  </nav>
+  <div class="menu"><a href="#contato" class="menu-cta">Fale comigo</a></div>
 </header>
 
 <main>
 
-  <!-- ABERTURA: o vídeo toca com a rolagem; as marcas passam no pé da tela -->
-  <section id="inicio" class="cine" style="--altura: 440vh">
+  <!-- ABERTURA: o M da marca em vetor, comandado pela rolagem -->
+  <section id="inicio" class="cine" style="--altura: 340vh">
     <div class="cine-palco">
       <canvas class="cine-canvas" aria-hidden="true"></canvas>
-      <div class="cine-vinheta"></div>
 
-      <div class="momento momento--primeiro" data-de="0" data-ate="0.3">
-        <div class="painel painel--vidro">
+      <div class="momento momento--primeiro" data-de="0" data-ate="0.22">
+        <div>
           <h1 class="titulo-abertura">Sua história merece ser <em>eternizada.</em></h1>
           <p class="apoio">Identidade visual e branding para marcas no Brasil e em Portugal.</p>
         </div>
       </div>
-      <div class="momento momento--direita" data-de="0.38" data-ate="0.66">
-        <div class="painel painel--vidro">
+      <div class="momento" data-de="0.3" data-ate="0.58">
+        <div>
           <p class="destaque">Sua essência. <em>Nossa assinatura.</em></p>
           <p>Logotipo, cores, tipografia, embalagem e redes sociais desenhados como um único sistema, para a marca ser reconhecida em qualquer lugar onde aparecer.</p>
         </div>
       </div>
-      <div class="momento momento--centro momento--fim" data-de="0.74" data-ate="1">
-        <div class="painel painel--vidro">
+      <div class="momento momento--fim" data-de="0.82" data-ate="1">
+        <div>
           <p class="destaque">Não criamos apenas marcas. <em>Assinamos histórias.</em></p>
           <a href="#contato" class="botao botao--avatar"><span class="botao-txt">Começar meu projeto</span><img class="botao-ava" src="assets/avatar.webp" alt="" width="160" height="160" loading="lazy" decoding="async"></a>
         </div>
       </div>
-
-      <div class="marcas" role="region" aria-label="Marcas que já assinamos">
-        <div class="marcas-trilho">
-          <ul class="marcas-lista">
-            <li><img src="assets/marcas/ferraritech.webp" alt="Ferraritech" width="572" height="80" decoding="async"></li>
-            <li><img src="assets/marcas/nagali.webp" alt="Nagali City" width="256" height="80" decoding="async"></li>
-            <li><img src="assets/marcas/bibas.webp" alt="Biba's Sorveteria" width="206" height="80" decoding="async"></li>
-            <li><img src="assets/marcas/luxo.webp" alt="Luxo Interiores" width="290" height="80" decoding="async"></li>
-            <li><img src="assets/marcas/mira.webp" alt="Mira Pilates &amp; Wellness" width="139" height="80" decoding="async"></li>
-            <li><img src="assets/marcas/voltix.webp" alt="Voltix" width="256" height="80" decoding="async"></li>
-            <li><img src="assets/marcas/nova-raiz.webp" alt="Nova Raiz" width="179" height="80" decoding="async"></li>
-            <li><img src="assets/marcas/instinto.webp" alt="Instinto" width="143" height="80" decoding="async"></li>
-            <li><img src="assets/marcas/reserva-edu.webp" alt="ReservaEdu" width="188" height="80" decoding="async"></li>
-          </ul>
-        </div>
-      </div>
     </div>
   </section>
+
+  <!-- Fita diagonal com as marcas já feitas -->
+  <div class="marcas" role="region" aria-label="Marcas que já assinamos">
+    <div class="marcas-trilho">
+      <ul class="marcas-lista">
+        <li><img src="assets/marcas/claras/ferraritech.webp" alt="Ferraritech" width="572" height="80" decoding="async"></li>
+        <li><img src="assets/marcas/claras/nagali.webp" alt="Nagali City" width="256" height="80" decoding="async"></li>
+        <li><img src="assets/marcas/claras/bibas.webp" alt="Biba's Sorveteria" width="206" height="80" decoding="async"></li>
+        <li><img src="assets/marcas/claras/luxo.webp" alt="Luxo Interiores" width="290" height="80" decoding="async"></li>
+        <li><img src="assets/marcas/claras/mira.webp" alt="Mira Pilates &amp; Wellness" width="139" height="80" decoding="async"></li>
+        <li><img src="assets/marcas/claras/voltix.webp" alt="Voltix" width="256" height="80" decoding="async"></li>
+        <li><img src="assets/marcas/claras/nova-raiz.webp" alt="Nova Raiz" width="179" height="80" decoding="async"></li>
+        <li><img src="assets/marcas/claras/instinto.webp" alt="Instinto" width="143" height="80" decoding="async"></li>
+        <li><img src="assets/marcas/claras/reserva-edu.webp" alt="ReservaEdu" width="188" height="80" decoding="async"></li>
+      </ul>
+    </div>
+  </div>
 
   <!-- 01 PORTFÓLIO: categoria fixa à esquerda, imagens passando à direita -->
   <section id="portfolio" class="trabalhos">
@@ -242,7 +235,7 @@ html.cg-on .marca-logo{opacity:0}
 
   <!-- 02 SOBRE -->
   <section id="sobre" class="secao">
-    <img class="arte arte--direita" src="assets/img/sobre.webp" alt="" loading="lazy" decoding="async">
+    <img class="arte arte--retrato" src="assets/img/retrato.webp" width="1024" height="1024" alt="Retrato ilustrado de Matilde Mestre em roxo e lilás" loading="lazy" decoding="async">
     <div class="secao-grade">
       <div class="painel revelar">
         <span class="rotulo">02 · Sobre</span>
@@ -255,7 +248,6 @@ html.cg-on .marca-logo{opacity:0}
 
   <!-- 03 O QUE EU CRIO: grupos que abrem e fecham; faixa corre no hover -->
   <section id="servicos" class="secao secao--larga">
-    <img class="arte arte--fundo" src="assets/img/servicos-desfoque.webp" width="960" height="525" alt="" loading="lazy" decoding="async">
     <div class="painel painel--cabecalho painel--servicos revelar">
       <div>
         <span class="rotulo">03 · Serviços</span>
@@ -294,7 +286,6 @@ html.cg-on .marca-logo{opacity:0}
 
   <!-- 04 CONTATO -->
   <section id="contato" class="secao secao--contato">
-    <img class="arte arte--fundo arte--suave" src="assets/img/contato-desfoque.webp" width="960" height="280" alt="" loading="lazy" decoding="async">
     <div class="painel chamada revelar">
       <h2 class="chamada-titulo">Tem um projeto <em>em mente?</em><br><span>Vamos dar forma à <em>sua história.</em></span></h2>
       <div class="chamada-botoes">
@@ -355,7 +346,7 @@ html.cg-on .marca-logo{opacity:0}
   <svg viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M16 3C9 3 3.3 8.6 3.3 15.6c0 2.4.7 4.7 1.9 6.7L3 29l6.9-2.1c1.9 1 4 1.6 6.1 1.6 7 0 12.7-5.6 12.7-12.6S23 3 16 3Zm0 23.1c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-4.1 1.2 1.3-4-.3-.4a10.4 10.4 0 0 1-1.6-5.6C5.5 9.8 10.2 5.2 16 5.2s10.5 4.6 10.5 10.4S21.8 26.1 16 26.1Zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.3-.5-2.5-1.6-.9-.8-1.6-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.5-.6.3-.5c.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.7 5 .8.4 1.4.6 1.9.7.8.3 1.6.2 2.2.1.7-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4Z"/></svg>
 </a>
 
-<script src="config.js" defer></script>
-<script src="app.js" defer></script>
+<script src="config.js?v=9" defer></script>
+<script src="app.js?v=9" defer></script>
 </body>
 </html>
