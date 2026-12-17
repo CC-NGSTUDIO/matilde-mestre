@@ -1,0 +1,76 @@
+/* Aviso de cookies + preferências (modelo NG STUDIO). Cada site pinta com as variáveis --ck-* */
+.ck { --f: var(--ck-fundo, #fff); --t: var(--ck-texto, #1d1d1f); --s: var(--ck-suave, #5b5b66); --a: var(--ck-acento, #1d1d1f); --at: var(--ck-acento-texto, #fff); --l: var(--ck-linha, rgb(0 0 0 / .12)); --r: var(--ck-raio, 24px);
+  color: var(--t); font: 400 15px/1.5 var(--ck-fonte, system-ui, sans-serif); letter-spacing: normal; text-transform: none; text-align: left; }
+.ck *, .ck *::before, .ck *::after { box-sizing: border-box; }
+.ck a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+.ck :focus-visible { outline: 2px solid var(--a); outline-offset: 2px; }
+
+/* botões */
+.ck-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 20px; border: 1px solid var(--l); border-radius: 999px; background: transparent; color: var(--t); font: 600 15px/1 var(--ck-fonte, system-ui, sans-serif); cursor: pointer; transition: background-color .2s, border-color .2s; touch-action: manipulation; }
+.ck-btn:hover { border-color: var(--t); }
+.ck-btn--cheio { border-color: var(--a); background: var(--a); color: var(--at); }
+.ck-btn--cheio:hover { border-color: var(--a); filter: brightness(1.08); }
+.ck-link { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.ck-link svg { width: 16px; height: 16px; flex: none; }
+
+/* 1. aviso no canto (como o da ClickHouse: canto de baixo à esquerda) */
+.ck-aviso { position: fixed; z-index: 2147483000; left: 16px; bottom: 16px; width: min(360px, calc(100% - 32px)); display: grid; gap: 14px; padding: 22px; border-radius: var(--r); background: var(--f); box-shadow: 0 0 0 1px var(--l), 0 24px 50px -20px rgb(0 0 0 / .45); opacity: 0; transform: translateY(16px); transition: opacity .35s, transform .45s cubic-bezier(.16, 1, .3, 1); }
+.ck-aviso.ck-mostra { opacity: 1; transform: none; }
+.ck-aviso[hidden] { display: none; }
+.ck-aviso p { margin: 0; }
+.ck-acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.ck-aviso .ck-link { justify-self: center; color: var(--s); }
+
+/* 2. janela de preferências */
+.ck-janela { width: min(860px, calc(100% - 24px)); max-height: min(720px, calc(100dvh - 24px)); padding: 0; border: 0; border-radius: var(--r); background: var(--f); box-shadow: 0 40px 80px -30px rgb(0 0 0 / .6); overflow: hidden; }
+.ck-janela[open] { display: flex; flex-direction: column; }
+.ck-janela::backdrop { background: rgb(0 0 0 / .55); }
+.ck-topo { display: flex; align-items: center; gap: 14px; padding: 22px 22px 0 28px; }
+.ck-marca { height: 32px; width: auto; max-width: 120px; object-fit: contain; }
+.ck-topo h2 { flex: 1; margin: 0; font: 400 clamp(1.3rem, 2.4vw, 1.7rem)/1.15 var(--ck-titulo, inherit); color: var(--t); text-wrap: balance; }
+.ck-x { width: 44px; height: 44px; flex: none; border: 0; border-radius: 50%; background: transparent; color: var(--t); font: 400 28px/1 system-ui, sans-serif; cursor: pointer; }
+.ck-x:hover { background: var(--l); }
+.ck-corpo { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 14px 28px 20px; }
+.ck-intro { margin: 0 0 20px; color: var(--s); max-width: 62ch; }
+.ck-grade { display: grid; grid-template-columns: 230px 1fr; gap: 28px; align-items: start; }
+.ck-abas { display: grid; gap: 4px; }
+.ck-aba { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 14px; border: 0; border-radius: 12px; background: transparent; color: var(--t); font: 600 15px/1.2 var(--ck-fonte, system-ui, sans-serif); text-align: left; cursor: pointer; }
+.ck-aba:hover { background: var(--l); }
+.ck-aba[aria-selected="true"] { background: var(--a); color: var(--at); }
+.ck-marcado { width: 1em; visibility: hidden; }
+.ck-aba.ck-ligada .ck-marcado { visibility: visible; }
+.ck-painel h3 { margin: 0; font: 400 1.35rem/1.2 var(--ck-titulo, inherit); }
+.ck-painel h4 { margin: 18px 0 6px; font: 700 14px/1.2 var(--ck-fonte, system-ui, sans-serif); color: var(--t); }
+.ck-painel > p { margin: 10px 0 0; color: var(--s); }
+.ck-painel-topo { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.ck-chave { position: relative; width: 52px; height: 30px; flex: none; padding: 0; border: 0; border-radius: 999px; background: var(--l); cursor: pointer; transition: background-color .2s; }
+.ck-chave::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / .3); transition: transform .25s cubic-bezier(.16, 1, .3, 1); }
+.ck-chave[aria-checked="true"] { background: var(--a); }
+.ck-chave[aria-checked="true"]::after { transform: translateX(22px); }
+.ck-chave:disabled { cursor: not-allowed; opacity: .6; }
+.ck-quem details { border-top: 1px solid var(--l); }
+.ck-quem details:last-child { border-bottom: 1px solid var(--l); }
+.ck-quem summary { display: flex; align-items: center; justify-content: space-between; min-height: 48px; font-weight: 600; cursor: pointer; list-style: none; }
+.ck-quem summary::-webkit-details-marker { display: none; }
+.ck-quem summary::after { content: "+"; font-size: 20px; font-weight: 400; }
+.ck-quem details[open] summary::after { content: "−"; }
+.ck-quem p { margin: 0 0 8px; color: var(--s); }
+.ck-quem a { display: inline-flex; align-items: center; min-height: 36px; margin-bottom: 8px; }
+.ck-nada { margin: 0; color: var(--s); }
+.ck-pe { display: flex; justify-content: flex-end; flex-wrap: wrap; gap: 8px; padding: 16px 28px 22px; border-top: 1px solid var(--l); }
+
+/* rodapé do site */
+.ck-rodape { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin: 12px 0 0; font-size: 14px; }
+.ck-rodape a { display: inline-flex; align-items: center; min-height: 44px; color: inherit; }
+
+@media (max-width: 640px) {
+  .ck-topo { padding: 18px 14px 0 20px; }
+  .ck-corpo { padding: 12px 20px 16px; }
+  .ck-grade { grid-template-columns: 1fr; gap: 16px; }
+  .ck-marca { display: none; }
+  .ck-abas { display: flex; flex-wrap: wrap; gap: 6px; }
+  .ck-aba { flex: none; border: 1px solid var(--l); border-radius: 999px; }
+  .ck-pe { padding: 14px 20px 18px; }
+  .ck-pe .ck-btn { flex: 1 1 auto; padding: 0 14px; white-space: nowrap; }
+}
+@media (prefers-reduced-motion: reduce) { .ck-aviso, .ck-chave, .ck-chave::after { transition: none; } }
